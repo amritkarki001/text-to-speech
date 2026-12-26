@@ -1,0 +1,6 @@
+{
+  "name": "Swara Studio — Nepali Text-to-Speech",
+  "description": "Convert Nepali Devanagari scripts into natural voiceover audio with studio voice controls, interactive waveform playback, and WAV export.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://text2speech.amritkarki.info.np/sitemap.xml

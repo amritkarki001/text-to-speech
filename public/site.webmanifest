@@ -1,0 +1,19 @@
+{
+  "name": "Swara Studio – Nepali Text-to-Speech & Voiceover",
+  "short_name": "Swara Studio",
+  "description": "Convert Nepali Devanagari text to natural speech online with studio voices, waveform playback, and 24 kHz WAV export.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#dc2626",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

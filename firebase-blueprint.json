@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for Swara Studio free-launch access and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User display name shown in the studio header."
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["free_launch"],
+          "maxLength": 24,
+          "description": "Current plan tier during the 6-month free launch period."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "plan", "createdAt", "updatedAt"]
+    },
+    "SpeechTake": {
+      "title": "SpeechTake",
+      "description": "An individual private voiceover generation record belonging strictly to one signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who generated the speech take."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Nepali or English script synthesized in this take."
+        },
+        "voice": {
+          "type": "string",
+          "enum": ["Kore", "Puck", "Charon", "Fenrir", "Zephyr"],
+          "maxLength": 16,
+          "description": "Selected Gemini TTS studio base voice."
+        },
+        "styleLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Human-readable preset or custom voice label."
+        },
+        "styleDirection": {
+          "type": "string",
+          "maxLength": 360,
+          "description": "Optional voiceover delivery or voice design instruction string."
+        },
+        "templateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Identifier of the Nepali script template or custom script."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Audio playback duration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this speech take was created."
+        }
+      },
+      "required": [
+        "ownerId",
+        "text",
+        "voice",
+        "styleLabel",
+        "styleDirection",
+        "templateId",
+        "durationSec",
+        "createdAt"
+      ]
+    },
+    "CustomVoice": {
+      "title": "CustomVoice",
+      "description": "Private custom Voice Design profile created from a user's voice recording or custom vocal description.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who owns this custom voice profile."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Display name of the custom voice (e.g. Amrit Voice)."
+        },
+        "baseVoice": {
+          "type": "string",
+          "enum": ["Kore", "Puck", "Charon", "Fenrir", "Zephyr"],
+          "maxLength": 16,
+          "description": "Closest matching studio voice register."
+        },
+        "register": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Short acoustic summary (e.g. Warm · Measured Baritone)."
+        },
+        "personaPrompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320,
+          "description": "Acoustic Voice Design direction describing pitch, timbre, cadence, and tone."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["recorded", "designed"],
+          "maxLength": 16,
+          "description": "Whether the profile was analyzed from a microphone recording or written manually."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the custom voice was saved."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "baseVoice",
+        "register",
+        "personaPrompt",
+        "source",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile document owned exclusively by the authenticated user."
+    },
+    "/users/{userId}/takes/{takeId}": {
+      "schema": {
+        "$ref": "#/entities/SpeechTake"
+      },
+      "description": "Private voiceover take history isolated strictly per authenticated user."
+    },
+    "/users/{userId}/customVoices/{voiceId}": {
+      "schema": {
+        "$ref": "#/entities/CustomVoice"
+      },
+      "description": "Private custom voice profiles isolated strictly per authenticated user."
+    }
+  }
+}
